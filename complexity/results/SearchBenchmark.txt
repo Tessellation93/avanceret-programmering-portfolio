@@ -1,0 +1,41 @@
+=== Del 2: contains() i ArrayList vs HashSet (n = 500000) ===
+
+--- Kørsel 1 (opvarmning) ---
+ArrayList forrest    | contains(0) = true  |        9,300 ns
+ArrayList bagerst    | contains(499999) = true  |    5,375,287 ns
+ArrayList findes ik. | contains(-1) = false |    3,092,293 ns
+HashSet   forrest    | contains(0) = true  |        4,528 ns
+HashSet   bagerst    | contains(499999) = true  |        2,277 ns
+HashSet   findes ik. | contains(-1) = false |        1,302 ns
+
+--- Kørsel 2 ---
+ArrayList forrest    | contains(0) = true  |        6,744 ns
+ArrayList bagerst    | contains(499999) = true  |    2,680,718 ns
+ArrayList findes ik. | contains(-1) = false |    4,672,095 ns
+HashSet   forrest    | contains(0) = true  |       34,109 ns
+HashSet   bagerst    | contains(499999) = true  |        1,544 ns
+HashSet   findes ik. | contains(-1) = false |        1,092 ns
+
+--- Kørsel 3 ---
+ArrayList forrest    | contains(0) = true  |        1,831 ns
+ArrayList bagerst    | contains(499999) = true  |      563,928 ns
+ArrayList findes ik. | contains(-1) = false |      563,744 ns
+HashSet   forrest    | contains(0) = true  |        2,940 ns
+HashSet   bagerst    | contains(499999) = true  |        1,333 ns
+HashSet   findes ik. | contains(-1) = false |        1,120 ns
+
+--- Kørsel 4 ---
+ArrayList forrest    | contains(0) = true  |        1,207 ns
+ArrayList bagerst    | contains(499999) = true  |      597,066 ns
+ArrayList findes ik. | contains(-1) = false |      573,829 ns
+HashSet   forrest    | contains(0) = true  |        2,354 ns
+HashSet   bagerst    | contains(499999) = true  |        1,294 ns
+HashSet   findes ik. | contains(-1) = false |        1,004 ns
+
+--- Kørsel 5 ---
+ArrayList forrest    | contains(0) = true  |        1,018 ns
+ArrayList bagerst    | contains(499999) = true  |      548,868 ns
+ArrayList findes ik. | contains(-1) = false |      606,022 ns
+HashSet   forrest    | contains(0) = true  |        2,282 ns
+HashSet   bagerst    | contains(499999) = true  |        1,262 ns
+HashSet   findes ik. | contains(-1) = false |        1,056 ns

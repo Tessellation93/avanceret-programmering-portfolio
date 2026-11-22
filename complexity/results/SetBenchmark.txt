@@ -1,0 +1,27 @@
+=== Del 3: TreeSet vs HashSet (200000 objekter) ===
+
+--- Kørsel 1 (opvarmning) ---
+TreeSet | add:   161,992,531 ns | contains:   122,213,825 ns | remove:   110,308,329 ns | (fundet 200000)
+HashSet | add:    71,056,278 ns | contains:    49,650,165 ns | remove:    36,558,495 ns | (fundet 200000)
+
+--- Kørsel 2 ---
+TreeSet | add:   126,895,539 ns | contains:   102,752,995 ns | remove:    94,134,036 ns | (fundet 200000)
+HashSet | add:    31,097,289 ns | contains:     9,351,863 ns | remove:     9,019,252 ns | (fundet 200000)
+
+--- Kørsel 3 ---
+TreeSet | add:   113,450,396 ns | contains:    95,507,310 ns | remove:    94,193,083 ns | (fundet 200000)
+HashSet | add:    22,329,957 ns | contains:     8,630,792 ns | remove:    10,250,792 ns | (fundet 200000)
+
+--- Kørsel 4 ---
+TreeSet | add:   136,494,311 ns | contains:   106,762,680 ns | remove:    95,339,694 ns | (fundet 200000)
+HashSet | add:    30,285,630 ns | contains:    13,861,970 ns | remove:    13,354,975 ns | (fundet 200000)
+
+--- Kørsel 5 ---
+TreeSet | add:   127,188,088 ns | contains:   102,903,992 ns | remove:    99,112,988 ns | (fundet 200000)
+HashSet | add:    25,770,660 ns | contains:     8,822,646 ns | remove:    10,444,677 ns | (fundet 200000)
+
+=== Demo: to forskellige objekter med samme id ===
+a.equals(b): true
+a.compareTo(b): 0
+HashSet størrelse: 1 (bruger hashCode + equals)
+TreeSet størrelse: 1 (bruger kun compareTo)

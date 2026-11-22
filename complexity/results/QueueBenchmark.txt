@@ -1,0 +1,31 @@
+=== Demo: indsat i rækkefølgen 5, 1, 4, 2, 3 ===
+PriorityQueue (mindste først): 1 2 3 4 5 
+ArrayDeque som kø (FIFO)     : 5 1 4 2 3 
+ArrayDeque som stak (LIFO)   : 3 2 4 1 5 
+
+=== Del 4: tid for 1000000 indsæt + 1000000 udtag ===
+
+--- Kørsel 1 (opvarmning) ---
+PriorityQueue    | indsæt:    168,167,767 ns | tag ud:    503,030,810 ns
+ArrayDeque (kø)  | indsæt:     83,049,493 ns | tag ud:      8,970,742 ns
+ArrayDeque (stak)| indsæt:     86,197,834 ns | tag ud:      8,278,614 ns
+
+--- Kørsel 2 ---
+PriorityQueue    | indsæt:    143,993,185 ns | tag ud:    520,056,383 ns
+ArrayDeque (kø)  | indsæt:    130,702,381 ns | tag ud:      1,669,163 ns
+ArrayDeque (stak)| indsæt:    115,814,499 ns | tag ud:      1,505,691 ns
+
+--- Kørsel 3 ---
+PriorityQueue    | indsæt:    247,549,052 ns | tag ud:    576,506,658 ns
+ArrayDeque (kø)  | indsæt:     56,292,224 ns | tag ud:      1,682,837 ns
+ArrayDeque (stak)| indsæt:    219,425,517 ns | tag ud:      1,293,341 ns
+
+--- Kørsel 4 ---
+PriorityQueue    | indsæt:    109,947,437 ns | tag ud:    580,543,603 ns
+ArrayDeque (kø)  | indsæt:     69,425,079 ns | tag ud:      1,566,771 ns
+ArrayDeque (stak)| indsæt:    119,574,834 ns | tag ud:        925,087 ns
+
+--- Kørsel 5 ---
+PriorityQueue    | indsæt:     72,743,293 ns | tag ud:    475,946,586 ns
+ArrayDeque (kø)  | indsæt:    137,336,202 ns | tag ud:        966,870 ns
+ArrayDeque (stak)| indsæt:     49,720,206 ns | tag ud:        902,474 ns

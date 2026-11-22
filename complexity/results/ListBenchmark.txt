@@ -1,0 +1,21 @@
+=== Del 1: ArrayList vs LinkedList (n = 500000) ===
+
+--- Kørsel 1 (opvarmning) ---
+ArrayList  | get(mid):      9,417 ns | add(mid):     81,258 ns | remove(mid):     40,890 ns | add(0) x10.000:  498,201,044 ns
+LinkedList | get(mid):  2,097,595 ns | add(mid):  1,690,325 ns | remove(mid):  1,035,324 ns | add(0) x10.000:      990,380 ns
+
+--- Kørsel 2 ---
+ArrayList  | get(mid):     18,138 ns | add(mid):     40,709 ns | remove(mid):     57,340 ns | add(0) x10.000:  533,671,973 ns
+LinkedList | get(mid):  3,510,237 ns | add(mid):  1,394,498 ns | remove(mid):    669,682 ns | add(0) x10.000:      231,434 ns
+
+--- Kørsel 3 ---
+ArrayList  | get(mid):     23,293 ns | add(mid):     39,430 ns | remove(mid):     46,590 ns | add(0) x10.000:  543,745,054 ns
+LinkedList | get(mid):  1,429,147 ns | add(mid):  1,585,799 ns | remove(mid):    919,824 ns | add(0) x10.000:       65,753 ns
+
+--- Kørsel 4 ---
+ArrayList  | get(mid):     34,702 ns | add(mid):     55,920 ns | remove(mid):     75,704 ns | add(0) x10.000:  624,678,853 ns
+LinkedList | get(mid):  1,135,455 ns | add(mid):  1,042,505 ns | remove(mid):    655,408 ns | add(0) x10.000:      117,365 ns
+
+--- Kørsel 5 ---
+ArrayList  | get(mid):      1,909 ns | add(mid):     38,674 ns | remove(mid):     41,305 ns | add(0) x10.000:  512,117,336 ns
+LinkedList | get(mid):  1,450,571 ns | add(mid):  1,550,042 ns | remove(mid):    806,422 ns | add(0) x10.000:       62,737 ns
