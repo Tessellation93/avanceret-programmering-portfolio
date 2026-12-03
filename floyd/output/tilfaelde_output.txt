@@ -1,0 +1,47 @@
+
+=== 1. Tom rute (head er null) ===
+Iteration  Langsom  Hurtig  
+Start      intet    intet   
+Ingen ring. Haren nåede enden af ruten.
+
+=== 2. Ét rum der peger på sig selv ===
+Iteration  Langsom  Hurtig  
+Start      A        A       
+1          A        A       
+Mødested: A
+
+Trin       Fra start    Fra mødested
+Start      A            A           
+Ringen starter i: A
+Ringens længde: 1
+Halens længde: 0
+
+=== 3. To forskellige rum med samme navn (B og B) ===
+Iteration  Langsom  Hurtig  
+Start      A        A       
+1          B        B       
+2          B        B       
+Mødested: B
+
+Trin       Fra start    Fra mødested
+Start      A            B           
+1          B            C           
+2          B            B           
+Ringen starter i: B
+Ringens længde: 2
+Halens længde: 2
+Er de to B'er samme node? false
+Har de samme navn? true
+
+=== 4a. Uden ring, lige antal rum (4) ===
+Iteration  Langsom  Hurtig  
+Start      A        A       
+1          B        C       
+2          C        intet   
+Ingen ring. Haren nåede enden af ruten.
+
+=== 4b. Uden ring, ulige antal rum (3) ===
+Iteration  Langsom  Hurtig  
+Start      A        A       
+1          B        C       
+Ingen ring. Haren nåede enden af ruten.

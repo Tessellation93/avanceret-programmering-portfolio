@@ -1,0 +1,7 @@
+Grådig løsning:
+  [Guldbarre (6 kg, 30 kr), Ur (1 kg, 3 kr), Bog (2 kg, 4 kr)]
+  9 kg, 37 kr
+Backtracking:
+  [Sølvskål (5 kg, 20 kr), Maleri (5 kg, 20 kr)]
+  10 kg, 40 kr
+  kald af udforsk: 37

@@ -1,0 +1,6 @@
+Rum        Ring   Floyd    HashSet      Floyd ms   HashSet ms     Set MB
+1000       ja     true     true             0,03         0,25        0,0
+10000      ja     true     true             0,36         1,69        0,3
+100000     ja     true     true             0,83        11,35        4,3
+1000000    ja     true     true             6,59       124,68       32,9
+1000000    nej    false    false            9,96        97,55       32,9
