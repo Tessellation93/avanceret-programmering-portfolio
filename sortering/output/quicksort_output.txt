@@ -1,0 +1,69 @@
+=== Quick Sort, sidste element som pivot ===
+
+--- Tilfældig rækkefølge ---
+deler [6700 300 8700 1800 9200 700 6200 2700 10200 6200]
+pivot 6200 står nu på plads 4: [300 1800 700 2700 6200 8700 6200 6700 10200 9200]
+  deler [300 1800 700 2700]
+  pivot 2700 står nu på plads 3: [300 1800 700 2700]
+    deler [300 1800 700]
+    pivot 700 står nu på plads 1: [300 700 1800]
+  deler [8700 6200 6700 10200 9200]
+  pivot 9200 står nu på plads 8: [8700 6200 6700 9200 10200]
+    deler [8700 6200 6700]
+    pivot 6700 står nu på plads 6: [6200 6700 8700]
+Resultat:
+  Taarbæk Havn (300 m)
+  Taarbæk (700 m)
+  Strandvejen 329 (1800 m)
+  Klampenborg Station (2700 m)
+  Charlottenlund Fort (6200 m)
+  Frilandsmuseet (6200 m)
+  Lyngby Station (6700 m)
+  Karen Blixen Museet (8700 m)
+  EK Firskovvej (9200 m)
+  Hellerup Station (10200 m)
+Sammenligninger: 20, ombytninger: 9
+
+--- Allerede sorteret ---
+Resultat:
+  Taarbæk Havn (300 m)
+  Taarbæk (700 m)
+  Strandvejen 329 (1800 m)
+  Klampenborg Station (2700 m)
+  Charlottenlund Fort (6200 m)
+  Frilandsmuseet (6200 m)
+  Lyngby Station (6700 m)
+  Karen Blixen Museet (8700 m)
+  EK Firskovvej (9200 m)
+  Hellerup Station (10200 m)
+Sammenligninger: 41, ombytninger: 1
+
+--- Omvendt rækkefølge ---
+Resultat:
+  Taarbæk Havn (300 m)
+  Taarbæk (700 m)
+  Strandvejen 329 (1800 m)
+  Klampenborg Station (2700 m)
+  Frilandsmuseet (6200 m)
+  Charlottenlund Fort (6200 m)
+  Lyngby Station (6700 m)
+  Karen Blixen Museet (8700 m)
+  EK Firskovvej (9200 m)
+  Hellerup Station (10200 m)
+Sammenligninger: 45, ombytninger: 5
+
+=== Pivotvalg ===
+
+Større data: 1000 steder, antal sammenligninger
+Data         Sidste som pivot       Median af tre         
+tilfældig    12072                  10680                 
+sorteret     499500                 9520                  
+omvendt      499500                 15995                 
+
+=== Stabilitet ===
+
+Er Quick Sort stabil? Tre steder, hvor A og B har samme afstand
+Før:  [A (100 m), B (100 m), C (200 m)]
+Efter: [B (100 m), A (100 m), C (200 m)]
+A stod før B, men står nu efter B. Quick Sort er derfor ikke stabil.
+

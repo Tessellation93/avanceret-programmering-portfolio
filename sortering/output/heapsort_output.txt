@@ -1,0 +1,123 @@
+=== Heap Sort ===
+
+--- Tilfældig rækkefølge ---
+Heapen er bygget. Det største tal står øverst:
+                             10200
+              9200                            8700
+      2700            6700            700             6200
+  300     1800    6200
+
+Byttede toppen med plads 9. 10200 står nu på sin endelige plads. Heapen har nu 9 elementer:
+                              9200
+              6700                            8700
+      2700            6200            700             6200
+  300     1800
+Færdige (sorteret bagerst): 10200
+
+Byttede toppen med plads 8. 9200 står nu på sin endelige plads. Heapen har nu 8 elementer:
+                              8700
+              6700                            6200
+      2700            6200            700             1800
+  300
+Færdige (sorteret bagerst): 9200 10200
+
+Byttede toppen med plads 7. 8700 står nu på sin endelige plads. Heapen har nu 7 elementer:
+              6700
+      6200            6200
+  2700    300     700     1800
+Færdige (sorteret bagerst): 8700 9200 10200
+
+Byttede toppen med plads 6. 6700 står nu på sin endelige plads. Heapen har nu 6 elementer:
+              6200
+      2700            6200
+  1800    300     700
+Færdige (sorteret bagerst): 6700 8700 9200 10200
+
+Byttede toppen med plads 5. 6200 står nu på sin endelige plads. Heapen har nu 5 elementer:
+              6200
+      2700            700
+  1800    300
+Færdige (sorteret bagerst): 6200 6700 8700 9200 10200
+
+Byttede toppen med plads 4. 6200 står nu på sin endelige plads. Heapen har nu 4 elementer:
+              2700
+      1800            700
+  300
+Færdige (sorteret bagerst): 6200 6200 6700 8700 9200 10200
+
+Byttede toppen med plads 3. 2700 står nu på sin endelige plads. Heapen har nu 3 elementer:
+      1800
+  300     700
+Færdige (sorteret bagerst): 2700 6200 6200 6700 8700 9200 10200
+
+Byttede toppen med plads 2. 1800 står nu på sin endelige plads. Heapen har nu 2 elementer:
+      700
+  300
+Færdige (sorteret bagerst): 1800 2700 6200 6200 6700 8700 9200 10200
+
+Byttede toppen med plads 1. 700 står nu på sin endelige plads. Heapen har nu 1 elementer:
+  300
+Færdige (sorteret bagerst): 700 1800 2700 6200 6200 6700 8700 9200 10200
+
+Resultat:
+  Taarbæk Havn (300 m)
+  Taarbæk (700 m)
+  Strandvejen 329 (1800 m)
+  Klampenborg Station (2700 m)
+  Frilandsmuseet (6200 m)
+  Charlottenlund Fort (6200 m)
+  Lyngby Station (6700 m)
+  Karen Blixen Museet (8700 m)
+  EK Firskovvej (9200 m)
+  Hellerup Station (10200 m)
+Sammenligninger: 38, ombytninger: 26
+
+--- Allerede sorteret ---
+Resultat:
+  Taarbæk Havn (300 m)
+  Taarbæk (700 m)
+  Strandvejen 329 (1800 m)
+  Klampenborg Station (2700 m)
+  Charlottenlund Fort (6200 m)
+  Frilandsmuseet (6200 m)
+  Lyngby Station (6700 m)
+  Karen Blixen Museet (8700 m)
+  EK Firskovvej (9200 m)
+  Hellerup Station (10200 m)
+Sammenligninger: 40, ombytninger: 31
+
+--- Omvendt rækkefølge ---
+Resultat:
+  Taarbæk Havn (300 m)
+  Taarbæk (700 m)
+  Strandvejen 329 (1800 m)
+  Klampenborg Station (2700 m)
+  Frilandsmuseet (6200 m)
+  Charlottenlund Fort (6200 m)
+  Lyngby Station (6700 m)
+  Karen Blixen Museet (8700 m)
+  EK Firskovvej (9200 m)
+  Hellerup Station (10200 m)
+Sammenligninger: 35, ombytninger: 21
+
+=== Større data ===
+
+Større data: 1000 steder
+Data         Sammenligninger    Ombytninger   
+tilfældig    16877              9077          
+sorteret     17583              9708          
+omvendt      15965              8316          
+
+Større data: 2000 steder
+Data         Sammenligninger    Ombytninger   
+tilfældig    37714              20194         
+sorteret     39159              21300         
+omvendt      35964              18708         
+
+=== Stabilitet ===
+
+Er Heap Sort stabil? Tre steder med samme afstand
+Før:   [A (100 m), B (100 m), C (100 m)]
+Efter: [B (100 m), C (100 m), A (100 m)]
+A, B og C havde alle samme afstand, men rækkefølgen er blevet ændret. Heap Sort er ikke stabil.
+
