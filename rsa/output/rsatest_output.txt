@@ -1,0 +1,19 @@
+OK    1 er ikke et primtal
+OK    2 er et primtal
+OK    17 er et primtal
+OK    91 er ikke et primtal (7 x 13)
+OK    gcd(12, 18) er 6
+OK    gcd(17, 3120) er 1
+OK    3^5 mod 7 er 5
+OK    4^13 mod 497 er 445
+OK    e=3 phi=20 giver d=7
+OK    e=17 phi=3120 giver d=2753
+OK    n af 61 og 53
+OK    phi af 61 og 53
+OK    e=17 er gyldig for phi=3120
+OK    e=15 er ikke gyldig for phi=3120
+OK    kryptering af 65
+OK    dekryptering af 2790
+OK    tekst kan dekrypteres igen
+
+17 bestået, 0 fejlet

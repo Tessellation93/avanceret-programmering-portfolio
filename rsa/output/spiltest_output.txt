@@ -1,0 +1,15 @@
+OK    17 og 19 er gyldige primtal
+OK    16 afvises som primtal
+OK    samme primtal to gange afvises
+OK    e=5 er gyldig for phi=288
+OK    e=6 afvises (fælles divisor 6)
+OK    e=1 afvises
+OK    d=173 er rigtig for e=5 og phi=288
+OK    d=7 afvises
+OK    rigtig d dekrypterer beskeden
+OK    forkert d giver ikke beskeden
+OK    rigtig adgangskode
+OK    adgangskode med små bogstaver
+OK    forkert adgangskode
+
+13 bestået, 0 fejlet

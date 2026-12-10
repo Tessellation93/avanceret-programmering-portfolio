@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>RSA Escape Room</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#0e1420; --panel:#17202f; --line:#2a3750; --text:#e6ecf5; --dim:#93a1b8; --accent:#4fd1c5; --ok:#68d391; --bad:#fc8181; --gold:#f6c85f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, Segoe UI, sans-serif; line-height:1.5; }
+  header { padding:28px 20px 12px; text-align:center; }
+  h1 { margin:0 0 4px; font-size:28px; letter-spacing:.5px; }
+  .undertitel { color:var(--dim); margin:0 0 18px; }
+  .progress { display:flex; justify-content:center; gap:10px; margin-bottom:10px; }
+  .prik { width:38px; height:38px; border-radius:50%; border:2px solid var(--line); display:flex; align-items:center; justify-content:center; font-weight:600; color:var(--dim); background:var(--panel); }
+  .prik.aktiv { border-color:var(--accent); color:var(--accent); }
+  .prik.klaret { border-color:var(--ok); color:#0e1420; background:var(--ok); }
+  main { max-width:760px; margin:0 auto; padding:0 16px 60px; }
+  .niveau { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin:16px 0; }
+  .niveau.laast { opacity:.45; pointer-events:none; }
+  .niveau.klaret { border-color:var(--ok); }
+  .titel { display:flex; justify-content:space-between; align-items:center; margin:0 0 6px; }
+  .titel h2 { margin:0; font-size:19px; }
+  .maerke { font-size:12px; padding:3px 10px; border-radius:999px; background:var(--line); color:var(--dim); }
+  .klaret .maerke { background:var(--ok); color:#0e1420; }
+  .forklaring { color:var(--dim); font-size:14px; margin:6px 0 14px; }
+  .forklaring b { color:var(--text); }
+  .gitter { display:grid; grid-template-columns:repeat(auto-fill, minmax(52px, 1fr)); gap:8px; margin:12px 0; }
+  .tal { padding:10px 0; border-radius:10px; border:1px solid var(--line); background:#101826; color:var(--text); font-size:16px; cursor:pointer; }
+  .tal.valgt { border-color:var(--gold); background:#2a2412; color:var(--gold); }
+  button.knap { background:var(--accent); color:#06231f; border:0; padding:10px 16px; border-radius:10px; font-weight:600; font-size:15px; cursor:pointer; margin-right:8px; }
+  button.knap.sekundaer { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+  input[type=text], input[type=number] { background:#101826; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:16px; width:170px; margin-right:8px; }
+  .raekke { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; }
+  .feedback { min-height:22px; margin-top:10px; font-size:15px; }
+  .feedback.ok { color:var(--ok); }
+  .feedback.fejl { color:var(--bad); }
+  .vaerdier { display:grid; grid-template-columns:repeat(auto-fit, minmax(110px, 1fr)); gap:8px; margin:12px 0; }
+  .vaerdi { background:#101826; border:1px solid var(--line); border-radius:10px; padding:8px 12px; }
+  .vaerdi span { display:block; font-size:12px; color:var(--dim); }
+  .vaerdi strong { font-size:18px; color:var(--gold); }
+  .kasse { background:#101826; border:1px dashed var(--line); border-radius:10px; padding:12px; font-family: ui-monospace, Consolas, monospace; word-break:break-word; margin:10px 0; }
+  .nøgle { margin-top:10px; padding:10px 12px; border-radius:10px; background:#12281f; border:1px solid var(--ok); }
+  .skjult { display:none; }
+  #sejr { text-align:center; padding:30px; border:2px solid var(--gold); border-radius:14px; background:#2a2412; color:var(--gold); font-size:22px; margin:16px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>RSA Escape Room</h1>
+  <p class="undertitel">Løs fem niveauer, find adgangskoden og slip ud.</p>
+  <div class="progress" id="progress"></div>
+</header>
+<main>
+
+  <section class="niveau" id="n1">
+    <div class="titel"><h2>Niveau 1: Find primtallene</h2><span class="maerke" id="m1"></span></div>
+    <p class="forklaring">RSA starter med to forskellige <b>primtal</b>, p og q (tal der kun kan deles med 1 og sig selv). Vælg to af tallene herunder. Programmet tjekker dem ved at prøve at dividere op til kvadratroden (<b>O(√n)</b>).</p>
+    <div class="gitter" id="gitter"></div>
+    <button class="knap" onclick="tjekNiveau1()">Tjek mine valg</button>
+    <div class="feedback" id="f1"></div>
+  </section>
+
+  <section class="niveau laast" id="n2">
+    <div class="titel"><h2>Niveau 2: Lav den offentlige nøgle</h2><span class="maerke" id="m2"></span></div>
+    <p class="forklaring">Beregn <b>n = p × q</b> og <b>φ(n) = (p − 1) × (q − 1)</b>. Vælg derefter et tal <b>e</b>, der er større end 1, mindre end φ(n), og som ikke deler nogen divisor over 1 med φ(n) (<b>gcd(e, φ(n)) = 1</b>, beregnet med Euklids algoritme, O(log n)). Den offentlige nøgle er parret (e, n).</p>
+    <div class="vaerdier" id="v2"></div>
+    <div class="raekke"><input type="number" id="e" placeholder="Din e"><button class="knap" onclick="tjekNiveau2()">Tjek e</button><button class="knap sekundaer" onclick="hint2()">Hint</button></div>
+    <div class="feedback" id="f2"></div>
+    <div class="nøgle skjult" id="offentlig"></div>
+  </section>
+
+  <section class="niveau laast" id="n3">
+    <div class="titel"><h2>Niveau 3: Find den private nøgle</h2><span class="maerke" id="m3"></span></div>
+    <p class="forklaring">Find <b>d</b>, så <b>(e × d) mod φ(n) = 1</b>. Det kaldes den modulære inverse. Programmet finder den ved at prøve d = 1, 2, 3, … (<b>O(φ(n))</b>). Det hurtigere alternativ er udvidet Euklid (O(log n)).</p>
+    <div class="vaerdier" id="v3"></div>
+    <div class="raekke"><input type="number" id="d" placeholder="Din d"><button class="knap" onclick="tjekNiveau3()">Tjek d</button><button class="knap sekundaer" onclick="hint3()">Hjælpefunktion: find d</button></div>
+    <div class="feedback" id="f3"></div>
+    <div class="nøgle skjult" id="privat"></div>
+  </section>
+
+  <section class="niveau laast" id="n4">
+    <div class="titel"><h2>Niveau 4: Dekryptér den hemmelige besked</h2><span class="maerke" id="m4"></span></div>
+    <p class="forklaring">Beskeden er krypteret tegn for tegn med din offentlige nøgle: <b>c = tegn^e mod n</b>. Du dekrypterer med din private nøgle: <b>tegn = c^d mod n</b>. Begge bruger modulær potens ved gentagen kvadrering (<b>O(log e)</b>). Du kan prøve en forkert d for at se, hvad der sker.</p>
+    <div class="raekke"><button class="knap" onclick="hentBesked()">Hent den krypterede besked</button></div>
+    <div class="kasse skjult" id="krypteret"></div>
+    <div class="raekke"><input type="number" id="d4" placeholder="d til dekryptering"><button class="knap" onclick="dekrypter()">Dekryptér</button></div>
+    <div class="kasse skjult" id="klartekst"></div>
+    <div class="feedback" id="f4"></div>
+  </section>
+
+  <section class="niveau laast" id="n5">
+    <div class="titel"><h2>Niveau 5: Slip ud</h2><span class="maerke" id="m5"></span></div>
+    <p class="forklaring">Indtast adgangskoden fra den dekrypterede besked.</p>
+    <div class="raekke"><input type="text" id="kode" placeholder="Adgangskode"><button class="knap" onclick="tjekNiveau5()">Åbn døren</button></div>
+    <div class="feedback" id="f5"></div>
+  </section>
+
+  <div id="sejr" class="skjult">Døren åbnes. Du er sluppet ud!</div>
+</main>
+
+<script>
+  const tilstand = { p:null, q:null, e:null, d:null, n:null, phi:null, niveau:1, klaret:[false,false,false,false,false] };
+  const valgte = [];
+
+  function tegnProgress() {
+    const boks = document.getElementById('progress');
+    boks.innerHTML = '';
+    for (let i = 1; i <= 5; i++) {
+      const prik = document.createElement('div');
+      prik.className = 'prik' + (tilstand.klaret[i-1] ? ' klaret' : (i === tilstand.niveau ? ' aktiv' : ''));
+      prik.textContent = tilstand.klaret[i-1] ? '✓' : i;
+      boks.appendChild(prik);
+    }
+    for (let i = 1; i <= 5; i++) {
+      const sektion = document.getElementById('n' + i);
+      sektion.classList.toggle('laast', i > tilstand.niveau);
+      sektion.classList.toggle('klaret', tilstand.klaret[i-1]);
+      document.getElementById('m' + i).textContent = tilstand.klaret[i-1] ? 'Gennemført' : (i === tilstand.niveau ? 'Aktiv' : 'Låst');
+    }
+  }
+
+  function klar(niveau) {
+    tilstand.klaret[niveau-1] = true;
+    tilstand.niveau = Math.min(niveau + 1, 5);
+    tegnProgress();
+  }
+
+  function besked(id, tekst, ok) {
+    const felt = document.getElementById(id);
+    felt.textContent = tekst;
+    felt.className = 'feedback ' + (ok ? 'ok' : 'fejl');
+  }
+
+  function vaerdier(id, liste) {
+    document.getElementById(id).innerHTML = liste.map(v => '<div class="vaerdi"><span>' + v[0] + '</span><strong>' + v[1] + '</strong></div>').join('');
+  }
+
+  async function kald(url) {
+    const svar = await fetch(url);
+    return svar.json();
+  }
+
+  function byggGitter() {
+    const gitter = document.getElementById('gitter');
+    for (let t = 10; t <= 60; t++) {
+      const knap = document.createElement('button');
+      knap.className = 'tal';
+      knap.textContent = t;
+      knap.onclick = () => {
+        const sted = valgte.indexOf(t);
+        if (sted >= 0) { valgte.splice(sted, 1); knap.classList.remove('valgt'); }
+        else if (valgte.length < 2) { valgte.push(t); knap.classList.add('valgt'); }
+      };
+      gitter.appendChild(knap);
+    }
+  }
+
+  async function tjekNiveau1() {
+    if (valgte.length < 2) { besked('f1', 'Vælg to tal først.', false); return; }
+    const [p, q] = valgte;
+    const svar = await kald('/api/niveau1?p=' + p + '&q=' + q);
+    if (!svar.ok) { besked('f1', svar.besked, false); return; }
+    tilstand.p = p; tilstand.q = q;
+    besked('f1', p + ' og ' + q + ' er begge primtal. Næste niveau er åbent.', true);
+    vaerdier('v2', [['p', p], ['q', q], ['n = p × q', p * q], ['φ(n)', (p-1)*(q-1)]]);
+    klar(1);
+  }
+
+  async function tjekNiveau2() {
+    const e = document.getElementById('e').value;
+    const svar = await kald('/api/niveau2?p=' + tilstand.p + '&q=' + tilstand.q + '&e=' + e);
+    if (!svar.ok) { besked('f2', svar.besked, false); return; }
+    tilstand.e = Number(e); tilstand.n = svar.n; tilstand.phi = svar.phi;
+    besked('f2', 'e = ' + e + ' er gyldig.', true);
+    const boks = document.getElementById('offentlig');
+    boks.textContent = 'Offentlig nøgle: (e = ' + tilstand.e + ', n = ' + tilstand.n + ')';
+    boks.classList.remove('skjult');
+    vaerdier('v3', [['e', tilstand.e], ['φ(n)', tilstand.phi], ['n', tilstand.n]]);
+    klar(2);
+  }
+
+  async function hint2() {
+    const svar = await kald('/api/hint2?p=' + tilstand.p + '&q=' + tilstand.q);
+    besked('f2', 'Gyldige e-værdier er fx: ' + svar.e.join(', '), true);
+  }
+
+  async function tjekNiveau3() {
+    const d = document.getElementById('d').value;
+    const svar = await kald('/api/niveau3?p=' + tilstand.p + '&q=' + tilstand.q + '&e=' + tilstand.e + '&d=' + d);
+    if (!svar.ok) { besked('f3', svar.besked, false); return; }
+    tilstand.d = Number(d);
+    besked('f3', 'Rigtigt! (e × d) mod φ(n) = 1.', true);
+    const boks = document.getElementById('privat');
+    boks.textContent = 'Privat nøgle: (d = ' + tilstand.d + ', n = ' + tilstand.n + ')';
+    boks.classList.remove('skjult');
+    document.getElementById('d4').value = tilstand.d;
+    klar(3);
+  }
+
+  async function hint3() {
+    const svar = await kald('/api/hint3?p=' + tilstand.p + '&q=' + tilstand.q + '&e=' + tilstand.e);
+    besked('f3', 'Hjælpefunktionen har fundet d = ' + svar.d + '. Skriv den ind og tjek den.', true);
+  }
+
+  async function hentBesked() {
+    const svar = await kald('/api/niveau4/besked?p=' + tilstand.p + '&q=' + tilstand.q + '&e=' + tilstand.e);
+    const boks = document.getElementById('krypteret');
+    boks.textContent = 'Eva ser kun disse tal: ' + svar.kryptering.join(' ');
+    boks.classList.remove('skjult');
+  }
+
+  async function dekrypter() {
+    const d = document.getElementById('d4').value;
+    const svar = await kald('/api/niveau4/dekrypter?p=' + tilstand.p + '&q=' + tilstand.q + '&e=' + tilstand.e + '&d=' + d);
+    const boks = document.getElementById('klartekst');
+    boks.textContent = svar.tekst;
+    boks.classList.remove('skjult');
+    if (Number(d) === tilstand.d) {
+      besked('f4', 'Med den rigtige private nøgle bliver beskeden læsbar. Find adgangskoden i teksten.', true);
+      klar(4);
+    } else {
+      besked('f4', 'Med en forkert d giver dekrypteringen vrøvl. Kun den rigtige private nøgle virker.', false);
+    }
+  }
+
+  async function tjekNiveau5() {
+    const kode = document.getElementById('kode').value;
+    const svar = await kald('/api/niveau5?kode=' + encodeURIComponent(kode));
+    if (!svar.ok) { besked('f5', svar.besked, false); return; }
+    besked('f5', 'Koden er rigtig!', true);
+    tilstand.klaret[4] = true;
+    tegnProgress();
+    document.getElementById('sejr').classList.remove('skjult');
+  }
+
+  byggGitter();
+  tegnProgress();
+</script>
+</body>
+</html>
